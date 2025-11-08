@@ -1,0 +1,12 @@
+---
+- name: Pull latest NetBird images
+  command: docker compose pull
+  args:
+    chdir: "{{ docker_compose_path }}"
+  become: true
+
+- name: Recreate containers with new images
+  command: docker compose up -d --force-recreate
+  args:
+    chdir: "{{ docker_compose_path }}"
+  become: true

@@ -1,0 +1,65 @@
+---
+# defaults file for ansible_role_netbird_server_setup
+---
+### ─────────────────────────────
+### General NetBird settings
+### ─────────────────────────────
+netbird_domain: "demo.netbird.io"
+lets_encrypt_email: "admin@example.com"
+use_letsencrypt: true
+repo_url: "https://github.com/netbirdio/netbird.git"
+repo_path: "/opt/netbird"
+docker_compose_path: "{{ repo_path }}/infrastructure_files/artifacts"
+netbird_version: "latest"
+
+open_ports:
+  - 80
+  - 443
+  - 33073
+  - 10000
+  - 33080
+  - 3478/udp
+
+turn_min_port: 49152
+turn_max_port: 65535
+single_account_mode: true
+
+### ─────────────────────────────
+### Reverse Proxy (optional)
+### Only applied if enabled == true
+### ─────────────────────────────
+reverse_proxy:
+  enabled: false
+  disable_letsencrypt: false
+  mgmt_api_port: 443
+  signal_port: 443
+
+### ─────────────────────────────
+### IDP settings (optional)
+### Only applied if idp.provider is set
+### Supported providers: keycloak, auth0, zitadel, azuread, google, okta, generic
+### ─────────────────────────────
+idp:
+  provider: ""  # empty = no IDP configuration
+  oidc_configuration_endpoint: ""
+  audience: ""
+  client_id: ""
+  device_auth_provider: "none"
+  device_auth_client_id: ""
+  use_auth0: false
+  extra_env: {}  # optional additional environment variables for setup.env
+
+### ─────────────────────────────
+### Additional Setup.env options
+### Can be overridden in defaults or via playbook
+### ─────────────────────────────
+setup_env_extra:
+  NETBIRD_MANAGEMENT_API_PORT: 33073
+  NETBIRD_SIGNAL_PORT: 33080
+  TURN_MIN_PORT: "{{ turn_min_port }}"
+  TURN_MAX_PORT: "{{ turn_max_port }}"
+
+### ─────────────────────────────
+### Backup configuration
+### ─────────────────────────────
+backup_base_dir: "{{ docker_compose_path }}/backups"
